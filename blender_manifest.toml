@@ -22,3 +22,14 @@ website = "https://github.com/SvirepyiBambr/polli-blender"
 
 [permissions]
 network = "https://gen.pollinations.ai"
+
+[build]
+paths_exclude_pattern = [
+  ".git/**",
+  "__pycache__/**",
+  "*.pyc",
+  "docs/**",
+  "tests/**",
+  ".gitignore",
+  "README.md",
+]
