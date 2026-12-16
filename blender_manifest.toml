@@ -1,0 +1,24 @@
+schema_version = "1.0.0"
+
+id = "pollinations_image_studio"
+version = "0.1.0"
+name = "Pollinations Image Studio"
+tagline = "Generate textures, reference images and HDRIs with Pollinations"
+maintainer = "Alexey Viskov <280011526+SvirepyiBambr@users.noreply.github.com>"
+type = "add-on"
+
+tags = ["Material", "Node", "Render"]
+
+blender_version_min = "4.2.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+copyright = [
+  "2026 Alexey Viskov",
+]
+
+website = "https://github.com/SvirepyiBambr/polli-blender"
+
+[permissions]
+network = "https://gen.pollinations.ai"
