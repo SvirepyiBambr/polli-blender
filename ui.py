@@ -29,7 +29,7 @@ class VIEW3D_PT_pollinations(bpy.types.Panel):
                 box.label(text="Signed in as %s" % prefs.account_name, icon="USER")
             else:
                 box.label(text="API key set", icon="KEY_HLT")
-            box.operator("pollinations.sign_out", icon="LOGOUT")
+            box.operator("pollinations.sign_out", icon="UNLINKED")
         elif login is not None and not login.done and login.user_code:
             box = layout.box()
             box.label(text="Approve in your browser", icon="LOCKED")

@@ -143,7 +143,7 @@ class PollinationsPreferences(bpy.types.AddonPreferences):
         else:
             layout.operator("pollinations.sign_in", icon="USER")
         if self.account_name:
-            layout.operator("pollinations.sign_out", icon="LOGOUT")
+            layout.operator("pollinations.sign_out", icon="UNLINKED")
         layout.prop(self, "timeout")
         row = layout.row()
         row.operator("pollinations.open_keys", icon="URL")
