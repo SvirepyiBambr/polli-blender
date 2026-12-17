@@ -34,7 +34,7 @@ costs nothing extra while you have quest credit.
 Requirements: **Blender 4.2 or newer** (extensions platform), any OS, no Python
 packages to install.
 
-1. Download `pollinations_image_studio-0.1.0.zip` from
+1. Download `pollinations_image_studio-0.1.1.zip` from
    [Releases](https://github.com/SvirepyiBambr/polli-blender/releases).
 2. In Blender: **Edit → Preferences → Get Extensions**, open the ⌄ menu in the
    top right, choose **Install from Disk…**, and pick the zip.
@@ -43,7 +43,7 @@ packages to install.
 From a terminal, the same install is:
 
 ```bash
-blender --command extension install-file -r user_default -e pollinations_image_studio-0.1.0.zip
+blender --command extension install-file -r user_default -e pollinations_image_studio-0.1.1.zip
 ```
 
 ## Sign in
