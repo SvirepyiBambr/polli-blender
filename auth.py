@@ -53,7 +53,12 @@ class DeviceLogin:
     _thread: threading.Thread | None = field(default=None, repr=False)
 
     def request_code(self) -> "DeviceLogin":
-        """Ask for a user code. Fast enough to run from an operator."""
+        """Ask for a user code.
+
+        This performs network I/O, so it runs on the worker thread started by
+        ``start()``. Never call it from Blender's main thread: a slow network
+        would freeze the interface for the whole request timeout.
+        """
         self.status = "pending"
         payload = {"client_id": self.client_id, "scope": self.scope}
         if self.budget:
@@ -78,7 +83,8 @@ class DeviceLogin:
         return self
 
     def start(self) -> "DeviceLogin":
-        """Poll for the key. Call request_code() first."""
+        """Request a user code and poll for the key, all off the main thread."""
+        self.status = "pending"
         self._thread = threading.Thread(
             target=self._run, name="pollinations-signin", daemon=True
         )

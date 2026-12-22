@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "pollinations_image_studio"
-version = "0.1.1"
+version = "0.1.2"
 name = "Pollinations Image Studio"
 tagline = "Generate textures, reference images and HDRIs with Pollinations"
 maintainer = "Alexey Viskov <280011526+SvirepyiBambr@users.noreply.github.com>"

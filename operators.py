@@ -8,7 +8,7 @@ import time
 import bpy
 
 from .api import ImageJob, PollinationsError
-from .auth import AuthError, DeviceLogin
+from .auth import DeviceLogin
 from .properties import get_api_key, get_timeout
 
 # Jobs that still need their Blender-side result handled.
@@ -217,6 +217,18 @@ def _auth_poll() -> float | None:
         _AUTH_TIMER = False
         return None
     if not login.done:
+        # The code arrives from the worker thread; show it once it is there.
+        if (
+            login.user_code
+            and settings is not None
+            and settings.sign_in_code != login.user_code
+        ):
+            settings.sign_in_code = login.user_code
+            settings.sign_in_url = login.verification_uri_complete
+            settings.auth_message = (
+                "Approve the request in your browser, then return here"
+            )
+            open_url(login.verification_uri_complete)
         return 0.5
     _LOGIN = None
     _AUTH_TIMER = False
@@ -338,23 +350,14 @@ class POLLINATIONS_OT_sign_in(bpy.types.Operator):
             self.report({"WARNING"}, "Sign-in is already waiting for approval")
             return {"CANCELLED"}
         login = DeviceLogin()
-        try:
-            login.request_code()
-        except AuthError as exc:
-            settings.auth_message = "Sign-in failed: %s" % exc
-            self.report({"ERROR"}, str(exc))
-            return {"CANCELLED"}
         _LOGIN = login.start()
-        settings.sign_in_code = login.user_code
-        settings.sign_in_url = login.verification_uri_complete
-        settings.auth_message = (
-            "Approve the request in your browser, then return here"
-        )
-        open_url(login.verification_uri_complete)
+        settings.sign_in_code = ""
+        settings.sign_in_url = ""
+        settings.auth_message = "Requesting a sign-in code…"
         if not _AUTH_TIMER:
             _AUTH_TIMER = True
             bpy.app.timers.register(_auth_poll, first_interval=1.0)
-        self.report({"INFO"}, "Waiting for approval in the browser")
+        self.report({"INFO"}, "Requesting a sign-in code")
         return {"FINISHED"}
 
 
